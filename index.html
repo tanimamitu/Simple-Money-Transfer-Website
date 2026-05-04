@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bkash Money Transfer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4">
+    <div class="container">
+        <div class="mb-4">
+            <h3>Bkash Balance:</h3>
+            <input type="number" id="balance" class="form-control" value="1000">
+        </div>
+
+        <div class="row">
+            <div class="mb-4">
+                <h3>Send Money</h3>
+                <input type="text" id="sendAmount" class="form-control mb-2" placeholder="Enter amount">
+                <div class="form-check">
+                    <input type="radio" name="sendType" value="priyo" id="sendPriyo" class="form-check-input">
+                    <label for="sendPriyo" class="form-check-label">Priyo Number</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="sendType" value="regular" id="sendRegular" class="form-check-input" checked>
+                    <label for="sendRegular" class="form-check-label">Regular</label>
+                </div>
+                <button class="btn btn-primary mt-2" onclick="sendMoney()">Send</button>
+            </div>
+
+            <div class="mb-4">
+                <h3>Cash Out</h3>
+                <input type="text" id="cashOutAmount" class="form-control mb-2" placeholder="Enter amount">
+                <div class="form-check">
+                    <input type="radio" name="cashOutType" value="priyo" id="cashOutPriyo" class="form-check-input">
+                    <label for="cashOutPriyo" class="form-check-label">Priyo Agent</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="cashOutType" value="regular" id="cashOutRegular" class="form-check-input" checked>
+                    <label for="cashOutRegular" class="form-check-label">Regular</label>
+                </div>
+                <button class="btn btn-primary mt-2" onclick="cashOut()">Cash Out</button>
+            </div>
+        </div>
+
+        <div id="log" class="mb-4">
+            <h3>Messages</h3>
+            <div id="messages" class="border p-3"></div>
+        </div>
+    </div>
+
+    <script>
+        function sendMoney() {
+            const balanceField = document.getElementById('balance');
+            const sendAmount = parseFloat(document.getElementById('sendAmount').value);
+            const sendType = document.querySelector('input[name="sendType"]:checked').value;
+
+            if (isNaN(sendAmount) || sendAmount <= 0) {
+                showWarning('Invalid amount for sending money.');
+                return;
+            }
+
+            let currentBalance = parseFloat(balanceField.value);
+
+            if (sendAmount > currentBalance) {
+                showWarning('Insufficient balance for sending money.');
+                return;
+            }
+
+            currentBalance -= sendAmount;
+            balanceField.value = currentBalance.toFixed(2);
+            showSuccess(`Successfully sent ${sendAmount} via ${sendType} option.`);
+        }
+
+        function cashOut() {
+            const balanceField = document.getElementById('balance');
+            const cashOutAmount = parseFloat(document.getElementById('cashOutAmount').value);
+            const cashOutType = document.querySelector('input[name="cashOutType"]:checked').value;
+
+            if (isNaN(cashOutAmount) || cashOutAmount <= 0) {
+                showWarning('Invalid amount for cashing out.');
+                return;
+            }
+
+            let currentBalance = parseFloat(balanceField.value);
+
+            if (cashOutAmount > currentBalance) {
+                showWarning('Insufficient balance for cashing out.');
+                return;
+            }
+
+            currentBalance -= cashOutAmount;
+            balanceField.value = currentBalance.toFixed(2);
+            showSuccess(`Successfully cashed out ${cashOutAmount} via ${cashOutType} option.`);
+        }
+
+        function showWarning(message) {
+            const messages = document.getElementById('messages');
+            const alertBox = document.createElement('div');
+            alertBox.className = 'alert alert-danger';
+            alertBox.textContent = message;
+            messages.appendChild(alertBox);
+        }
+
+        function showSuccess(message) {
+            const messages = document.getElementById('messages');
+            const alertBox = document.createElement('div');
+            alertBox.className = 'alert alert-success';
+            alertBox.textContent = message;
+            messages.appendChild(alertBox);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

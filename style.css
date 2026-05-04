@@ -1,0 +1,43 @@
+body {
+    background-color: #a0fcad;
+}
+h3 {
+    color: #007bff;
+}
+#logMessages {
+    max-height: 200px;
+    overflow-y: auto;
+}
+.alert {
+    margin-bottom: 1rem;
+}
+button {
+    width: 100%;
+}
+.form-check-label {
+    margin-left: 0.5rem;
+}
+.border {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.row > div {
+    flex: 1;
+    margin: 0 10px;
+}
+.row > div:first-child {
+    margin-left: 0;
+}
+.row > div:last-child {
+    margin-right: 0;
+}
